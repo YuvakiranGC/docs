@@ -1,0 +1,82 @@
+---
+title: "Changelog"
+description: "Latest updates and releases for Lawkeys Landing"
+---
+
+# Lawkeys Landing Changelog
+
+## [June 2026] - 2026-06-30
+
+A major update to the Lawkeys Landing real estate platform, introducing tour scheduling, offer management, dynamic property statuses, and significant UX improvements across both the public site and admin panel.
+
+### Added
+
+#### Public Site
+- **Schedule Tour Modal**: Users can now schedule property tours directly from property detail pages, with date/time selection and confirmation flow
+- **Submit Offer Modal**: Buyers can submit purchase offers on properties with a guided offer submission workflow
+- **About Page**: New informational page introducing the Lawkeys brand and team
+- **Contact Page**: Dedicated contact form and support information page
+- **Privacy Page**: Full privacy policy page for compliance and transparency
+- **Hot Sale Badges**: Properties flagged as hot deals now display a prominent 🔥 badge on property cards and listings
+- **Dynamic Geocoding**: Support for arbitrary location searches with a 10km radius, enabling flexible property discovery beyond predefined areas
+
+#### Admin Panel
+- **Sold Properties Page**: New dedicated page to manage and view all sold property listings separately from active inventory
+- **Offers Page**: Track, review, and manage incoming property offers with status updates
+- **Tours Page**: Full tour management dashboard — view, schedule, and track all property tours
+- **Pinned Hero/Thumbnail Images**: Admins can upload and pin featured hero images for each property, giving control over how listings appear to buyers
+- **Auto-Located Nearby Places**: The admin panel now automatically discovers and suggests nearby places (schools, hospitals, transit) when adding properties
+- **Lead Management Enhancements**: Improved CRM views with enhanced buyer overview, kanban board, and property conversation tracking
+- **Partner Registrations Data**: New data support for partner registration workflows
+
+### Changed
+
+- **Property Cards Redesigned**: Converted to horizontally swipeable scroll containers for better browsing on both mobile and desktop
+- **Navbar Redesign**: Updated navigation bar with improved structure and layout
+- **Favicon & Logo Updated**: Refreshed favicon and logo across both admin and public sites for consistent branding
+- **Dashboard Enhancement**: Significantly expanded the user dashboard with tour management, offer tracking, and real-time data
+- **Property Filter Improvements**: Enhanced location search with better filtering and fallback handling
+- **BHK Display Format**: Updated BHK (Bedroom-Hall-Kitchen) display format across all property listings for consistency
+- **Hero Section Redesign**: Rebuilt the hero section with premium styling, including iPhone mockup display and object-cover image fitting
+- **Property Detail Page**: Major enhancement with expanded information, improved image gallery, and new interactive features
+
+### Fixed
+
+- **Next.js 15 Build Errors**: Resolved build errors that were blocking AWS Amplify deployment
+- **API URL Fallback**: Fixed frontend API URL fallback and PropertyFilter issues causing data loading failures
+- **Schedule Tour & Dashboard Tours**: Fixed workflow issues in the Schedule Tour Modal and Dashboard Tours integration
+- **Admin Publish Error**: Resolved a publish error in the AddProperty admin page that was preventing property updates
+- **Mobile Swiping for Property Cards**: Fixed gesture support — property cards now properly respond to mobile swiping and desktop dragging
+- **Fullscreen Image Gallery**: Added swipe and drag gesture support to the fullscreen image gallery modal
+
+### Performance
+
+- **Image Loading Optimization**: Disabled Next.js image optimization for external URLs, resulting in significantly faster image loading across the site
+- **Real-Time Data**: Disabled caching for dynamic data to ensure zero-lag, live property information
+
+### Security
+
+- **Database Credentials Rotated**: MongoDB password updated and database configuration switched to a dedicated instance (`houseofsrikanth`)
+
+### Technical Details
+
+| Component | Technology |
+|-----------|------------|
+| Frontend | Next.js 15, React, TypeScript |
+| Admin Panel | React (Vite), JSX |
+| Backend | Node.js, Express |
+| Database | MongoDB |
+| Deployment | AWS Amplify, Vercel |
+| Maps | Leaflet |
+
+### Contributors
+- Mannarubhuvanesh Sai Kumar
+
+### Statistics
+- **103 files changed** across the codebase
+- **6,762 insertions**, **713 deletions**
+- **22 commits** in June 2026
+
+---
+
+*Generated automatically on 2026-06-30*
