@@ -5,6 +5,31 @@ description: "Latest updates and releases for Finance Tracker"
 
 # Finance Tracker Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Error handling for AI Insight Service** — All methods in `AIInsightService` (`analyzeFinancialData`, `saveInsights`, `getInsights`, `markInsightAsRead`) now include try/catch blocks with structured error logging via Winston, improving reliability and debuggability of AI-powered financial insights. ([PR #4](https://github.com/YuvakiranGC/finance-tracker-gc/pull/4))
+
+- **API documentation strings for route handlers** — JSDoc annotations added to all route definitions in `auth.ts`, `ai.ts`, `budgets.ts`, and `transactions.ts`, documenting route paths, descriptions, and access levels (Public/Private). This improves API discoverability and enables auto-generated API documentation. ([PR #5](https://github.com/YuvakiranGC/finance-tracker-gc/pull/5))
+
+### Fixed
+
+- **Auth route documentation and clarity** — Route handler annotations in `auth.ts` now include accurate descriptions (e.g., "Authenticate user & get token" for login), improving API documentation accuracy. ([PR #6](https://github.com/YuvakiranGC/finance-tracker-gc/pull/6))
+
+### Security
+
+- **Comprehensive security vulnerability assessment completed** — An independent audit identified **26 security issues** across the application, including **5 critical** and **5 high-severity** vulnerabilities. Key findings include:
+  - **CRITICAL**: Encryption key fallback generates a random key on each server restart, causing permanent data loss for encrypted transaction descriptions. The `ENCRYPTION_KEY` environment variable must be set before deployment.
+  - **CRITICAL**: Unsensitized regex input in transaction category queries enables ReDoS (Regular Expression Denial of Service) attacks.
+  - **CRITICAL**: Missing rate limiting on AI insight generation endpoints allows abuse of the OpenAI API integration.
+  - **HIGH**: JWT secret uses a fallback value when `JWT_SECRET` is not configured, weakening authentication security.
+  - **HIGH**: Several endpoints lack proper input validation, exposing the application to injection attacks.
+
+  > **Action required:** Operators must ensure `ENCRYPTION_KEY` and `JWT_SECRET` environment variables are set before deploying. See the full [Security Vulnerability Report](https://github.com/YuvakiranGC/finance-tracker-gc/blob/claude/security-audit-011CUK2P9WiZYyRCHyQQFGVR/SECURITY_VULNERABILITY_REPORT.md) for all findings and remediation guidance. ([security-audit branch](https://github.com/YuvakiranGC/finance-tracker-gc/tree/claude/security-audit-011CUK2P9WiZYyRCHyQQFGVR))
+
+---
+
 ## [1.0.0] - 2025-12-19
 
 This is the initial release of the Finance Tracker application, a comprehensive finance tracking solution with AI-powered insights and enterprise-grade security.
@@ -12,6 +37,7 @@ This is the initial release of the Finance Tracker application, a comprehensive 
 ### Added
 
 #### Core Features
+
 - **User Authentication System**: Secure JWT-based authentication with bcrypt password hashing, rate limiting, and automatic account lockout for enhanced security
 - **Transaction Management**: Full CRUD operations for income and expense transactions with category support and filtering capabilities
 - **Budget Tracking**: Create and monitor budgets by category with progress visualization and alerts when approaching limits
@@ -19,6 +45,7 @@ This is the initial release of the Finance Tracker application, a comprehensive 
 - **Dashboard Analytics**: Comprehensive financial overview with interactive charts and real-time data summaries
 
 #### Backend Infrastructure
+
 - Express.js server with TypeScript for type-safe development
 - MongoDB integration via Mongoose ODM with proper connection pooling
 - RESTful API architecture with comprehensive route definitions
@@ -26,6 +53,7 @@ This is the initial release of the Finance Tracker application, a comprehensive 
 - Centralized error handling with appropriate HTTP status codes
 
 #### Security Implementation
+
 - Data encryption for sensitive financial information at rest
 - Input validation and sanitization middleware to prevent injection attacks
 - Helmet.js integration for security headers (CSP, HSTS, X-Frame-Options)
@@ -34,12 +62,14 @@ This is the initial release of the Finance Tracker application, a comprehensive 
 - XSS protection through input sanitization and output encoding
 
 #### Documentation & Compliance
+
 - Comprehensive Security Audit Report documenting security measures
 - SOC 2 Audit Report for compliance requirements
 - Setup guide with detailed installation instructions
 - Environment configuration templates
 
 #### DevOps & CI/CD
+
 - GitHub Actions workflow for automated builds and testing
 - Jest test configuration for unit and integration testing
 - ESLint configuration for code quality enforcement
@@ -56,14 +86,24 @@ This is the initial release of the Finance Tracker application, a comprehensive 
 | Testing | Jest |
 | Logging | Winston |
 
+### Removed
+
+- **Calculator feature** — The calculator controller, models (`CalculatorUsage`, `SavedCalculation`), routes, and API endpoints have been removed from the codebase. The `/api/calculator` endpoints are no longer available.
+
+  > **Migration note:** If you were using the calculator API endpoints (`POST /api/calculator/calculate`, `GET /api/calculator/stats`, `POST /api/calculator/save`, `GET /api/calculator/saved`, `PUT /api/calculator/saved/:id`, `DELETE /api/calculator/saved/:id`, `GET /api/calculator/history`), these have been removed. Saved calculation data in MongoDB should be manually archived before upgrading if retention is needed.
+
 ### Contributors
+
 - Yuvakiran Arthala (@YuvakiranGC)
+- GammaCode[bot]
+- Gammacode Runner
 
 ### Notes
-- This application was built using [Gammacode](https://gammacode.io) - AI-powered development environment
+
+- This application was built using [Gammacode](https://gammacode.io) — AI-powered development environment
 - Requires Node.js 18+ and MongoDB 6+
 - See the SETUP.md file in the repository for detailed installation and configuration instructions
 
 ---
 
-*Generated automatically on 2025-12-19*
+*Last updated on 2026-06-30*
